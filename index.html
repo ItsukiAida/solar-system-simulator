@@ -119,6 +119,13 @@ button.date:hover { border-bottom-color: var(--sun); }
 .em-cap canvas { position: static; inset: auto; display: block; width: 36px; height: 36px; flex: none; cursor: default; touch-action: auto; }
 .em-phase { font-size: 14px; font-weight: 700; }
 .em-age { font-family: var(--font-num); font-size: 12px; color: var(--muted); }
+.em canvas#emView { cursor: zoom-in; touch-action: manipulation; }
+.em-hint { font-size: 11px; color: var(--muted); }
+.em.big { position: fixed; inset: var(--bt, 0px) 0 var(--bb, 0px) 0; z-index: 25; max-width: none; width: 100%; height: auto; justify-self: stretch; border: 0; border-radius: 0; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); background: var(--bg, #060a13); overflow-y: auto; }
+.em.big .em-view, .em.big canvas#emView { width: min(92vw, var(--bs, 62vh), 760px); height: min(92vw, var(--bs, 62vh), 760px); cursor: zoom-out; }
+.em.big .em-side { align-items: center; text-align: center; max-width: 560px; }
+.em.big .em-note { display: block; }
 .em-note { margin: 0; font-size: 11px; color: var(--muted); line-height: 1.5; }
 
 .controls { gap: 8px 10px; }
@@ -201,6 +208,7 @@ button.date:hover { border-bottom-color: var(--sun); }
         <canvas id="phaseIcon" width="36" height="36"></canvas>
         <div><div id="emPhase" class="em-phase"></div><div id="emAge" class="em-age"></div></div>
       </div>
+      <div class="em-hint">ダブルクリック(ダブルタップ)で拡大・もう一度で元に戻る</div>
       <p class="em-note">地球の北側から見た図です。月までの距離は実際の約17分の1に縮め、大きさの比は実際のままです。太陽は実際よりずっと遠くにあります。</p>
     </div>
   </section>
@@ -502,6 +510,7 @@ function syncUI() {
   for (const c of chipsEl.children) if (c.dataset.id) c.setAttribute('aria-pressed', String(c.dataset.id === S.sel.id));
   $('followBtn').hidden = S.follow;
   $('em').hidden = S.sel.id !== 'earth';
+  if ($('em').hidden) $('em').classList.remove('big');
   document.querySelector('.app').classList.toggle('has-em', !$('em').hidden);
   $('infoNote').textContent = S.sel.note || '';
 }
@@ -779,6 +788,27 @@ function resizeEm() {
   EW = s; emCv.width = Math.round(s * DPR); emCv.height = Math.round(s * DPR);
   emCtx.setTransform(DPR, 0, 0, DPR, 0, 0);
 }
+function layoutEmBig() {
+  if (!emBox.classList.contains('big')) return;
+  const top = document.querySelector('.top').getBoundingClientRect().bottom + 6;
+  const bot = innerHeight - document.querySelector('.controls').getBoundingClientRect().top + 6;
+  emBox.style.setProperty('--bt', Math.round(top) + 'px'); emBox.style.setProperty('--bb', Math.round(bot) + 'px');
+  emBox.style.setProperty('--bs', Math.max(120, Math.round((innerHeight - top - bot) * 0.62)) + 'px');
+}
+addEventListener('resize', layoutEmBig);
+function toggleEmBig(on) {
+  const big = on === undefined ? !emBox.classList.contains('big') : on;
+  emBox.classList.toggle('big', big);
+  if (big) layoutEmBig();
+  emCv.title = big ? 'ダブルクリックで元の大きさ' : 'ダブルクリックで拡大';
+}
+let emTap = null;
+emCv.addEventListener('pointerup', e => {
+  const t = performance.now();
+  if (emTap && t - emTap.t < 400 && Math.hypot(e.clientX - emTap.x, e.clientY - emTap.y) < 30) { emTap = null; toggleEmBig(); }
+  else emTap = { t, x: e.clientX, y: e.clientY };
+});
+addEventListener('keydown', e => { if (e.key === 'Escape' && emBox.classList.contains('big')) toggleEmBig(false); });
 function initEM() {
   phCv.width = Math.round(36 * DPR); phCv.height = Math.round(36 * DPR); phCtx.setTransform(DPR, 0, 0, DPR, 0, 0);
   new ResizeObserver(resizeEm).observe(emCv);
@@ -824,13 +854,13 @@ function drawEM() {
   const ar = s * 0.17;
   c.strokeStyle = 'rgba(245,183,63,0.75)'; c.beginPath(); c.arc(cx, cy, ar, -st.sunAng, -st.mAng, st.d > 0); c.stroke();
   const mid = st.sunAng + st.d / 2;
-  c.font = '500 ' + Math.max(10, Math.round(s * 0.05)) + 'px ' + FONT; c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.font = '500 ' + Math.min(20, Math.max(10, Math.round(s * 0.05))) + 'px ' + FONT; c.textAlign = 'center'; c.textBaseline = 'middle';
   c.fillStyle = 'rgba(245,183,63,0.95)';
   c.fillText(Math.round(Math.abs(st.d) / RAD) + '°', cx + (ar + s * 0.055) * Math.cos(mid), cy - (ar + s * 0.055) * Math.sin(mid));
   litDisc(c, cx, cy, er, st.sunAng, '#14283f', '#4f9bd9');
   const mx = cx + mo * Math.cos(st.mAng), my = cy - mo * Math.sin(st.mAng);
   litDisc(c, mx, my, mr, st.sunAng, '#2b303b', '#e8e4d4');
-  c.font = '400 ' + Math.max(10, Math.round(s * 0.052)) + 'px ' + FONT; c.fillStyle = 'rgba(226,233,246,0.9)';
+  c.font = '400 ' + Math.min(20, Math.max(10, Math.round(s * 0.052))) + 'px ' + FONT; c.fillStyle = 'rgba(226,233,246,0.9)';
   c.fillText('太陽', sx - (sr + s * 0.045) * Math.cos(st.sunAng), sy + (sr + s * 0.045) * Math.sin(st.sunAng));
   c.fillText('月', mx + (mr + s * 0.04) * Math.cos(st.mAng), my - (mr + s * 0.04) * Math.sin(st.mAng));
   c.fillText('地球', cx, cy + er + s * 0.045);
