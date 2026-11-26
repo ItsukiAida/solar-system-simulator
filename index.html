@@ -1,36 +1,6 @@
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>太陽系シミュレーター｜惑星と彗星の軌道を今日の日付で眺める無料ブラウザシミュレーター</title>
-<meta name="description" content="八つの惑星と七つの彗星の軌道を、太陽の北側から見て動かせるブラウザ用シミュレーター。速さを変えて時間を進めたり戻したりでき、天体ごとの距離や公転周期、地球を選ぶと月の満ち欠けと月齢も表示。今日の惑星の配置はスマホ壁紙として保存できます。PC・スマホ対応、インストール不要・無料です。">
-<link rel="canonical" href="https://itsukiaida.github.io/solar-system-simulator/">
-<meta name="robots" content="index, follow">
-<meta name="theme-color" content="#060a13">
-<meta name="google-site-verification" content="fKrBuff_rTne9gJJHi83a1yGWmYiQ3_LFzbGBx9xjL0">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="太陽系シミュレーター">
-<meta property="og:title" content="太陽系シミュレーター｜惑星と彗星を今日の日付で眺める">
-<meta property="og:description" content="八つの惑星と七つの彗星を動かして眺めるブラウザ用シミュレーター。月の満ち欠け表示と、今日の配置の壁紙保存つき。無料・登録不要です。">
-<meta property="og:url" content="https://itsukiaida.github.io/solar-system-simulator/">
-<meta property="og:image" content="https://itsukiaida.github.io/solar-system-simulator/solar-system-ogp_20261115.png">
-<meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">
-{
-"@context": "https://schema.org",
-"@type": "WebApplication",
-"name": "太陽系シミュレーター",
-"description": "八つの惑星と七つの彗星の軌道を、太陽の北側から見て動かせるブラウザ用シミュレーター。速さを変えて時間を進めたり戻したりでき、天体ごとの距離や公転周期、地球を選ぶと月の満ち欠けと月齢も表示。今日の惑星の配置はスマホ壁紙として保存できます。PC・スマホ対応、インストール不要・無料です。",
-"url": "https://itsukiaida.github.io/solar-system-simulator/",
-"image": "https://itsukiaida.github.io/solar-system-simulator/solar-system-ogp_20261115.png",
-"applicationCategory": "EducationalApplication",
-"operatingSystem": "Any",
-"inLanguage": "ja",
-"isAccessibleForFree": true,
-"offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}
-}
-</script>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>太陽系シミュレーター</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 <style>
 /* 配置: 上に日付ダイヤル、天体チップ、中央に盤面(キャンバス+情報カード)、下に操作。天文台の計器盤のような一画面構成 */
@@ -57,8 +27,7 @@ body {
   font-family: var(--font-ui);
   font-size: 14px;
   line-height: 1.5;
-  padding-top: 8px;
-  padding-bottom: calc(40px + env(safe-area-inset-bottom, 0px)); /* スマホ: 下部40px余白で操作系をシステムボタンに重ねない */
+  padding-block: 8px;
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
 }
@@ -127,26 +96,30 @@ output { font-family: var(--font-num); font-size: 12px; min-width: 8.5em; font-v
 .note { flex-basis: 100%; margin: 0; font-size: 11px; color: var(--muted); }
 :where(button, input):focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 
+button.date { appearance: none; -webkit-appearance: none; display: inline-block; margin: 0; padding: 0 0 1px; background: none; border: 0; border-bottom: 1px dotted rgba(245, 183, 63, 0.55); cursor: pointer; text-align: right; }
+button.date::after { content: " ▾"; font-size: 0.5em; color: var(--muted); }
+button.date:hover { border-bottom-color: var(--sun); }
+.date-field { display: flex; flex-direction: column; gap: 6px; }
+.date-field input { font: inherit; font-family: var(--font-num); font-size: 18px; color: var(--fg); background: var(--panel-2); border: 1px solid var(--line-strong); border-radius: 6px; padding: 8px 10px; min-height: 44px; color-scheme: dark; }
+.date-msg { margin: 0; min-height: 1.3em; font-size: 12px; color: #ff8f7a; }
 .chips .sep { flex: 0 0 1px; align-self: stretch; margin: 4px 4px; background: var(--line-strong); }
 .info-note { margin: 0 0 8px; font-size: 12px; color: var(--muted); line-height: 1.55; }
 .info-note:empty { display: none; }
+.app.has-em { grid-template-rows: auto auto minmax(0, 1fr) auto auto; }
 .em {
-  position: absolute; left: 12px; bottom: 12px; width: 236px; padding: 8px 10px 10px;
-  background: #0c1322; border: 2px solid rgba(245, 183, 63, 0.8); border-radius: 6px;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
+  display: flex; align-items: stretch; gap: 14px; justify-self: start; width: 100%; max-width: 600px;
+  padding: 10px; background: var(--panel, #0c1322); border: 1px solid var(--line-strong, #34476d); border-radius: 8px;
 }
 .em[hidden] { display: none; }
-.em-head { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-align: center; color: #f5cf7d; background: rgba(245, 183, 63, 0.16); border-bottom: 1px solid rgba(245, 183, 63, 0.45); border-radius: 4px 4px 0 0; margin: -8px -10px 8px; padding: 5px 10px; }
-.em-legend { display: flex; justify-content: center; gap: 14px; margin-top: 6px; font-size: 11px; color: var(--muted); }
-.em-legend span { display: inline-flex; align-items: center; gap: 5px; }
-.em-legend i { width: 9px; height: 9px; border-radius: 50%; background: var(--c); flex: none; }
-.em canvas { position: static; inset: auto; width: 100%; height: auto; aspect-ratio: 1; border-radius: 4px; border: 1px solid var(--line-strong); box-sizing: border-box; cursor: default; touch-action: auto; }
-.em canvas:active { cursor: default; }
-.em-cap { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
-.em-cap canvas { width: 36px; height: 36px; aspect-ratio: auto; flex: none; border-radius: 0; }
-.em-phase { font-size: 13px; font-weight: 700; }
-.em-age { font-family: var(--font-num); font-size: 11px; color: var(--muted); }
-.em-note { margin: 8px 0 0; font-size: 11px; color: var(--muted); line-height: 1.5; }
+.em-view { flex: none; width: 132px; }
+.em canvas#emView { position: static; inset: auto; display: block; width: 132px; height: 132px; border: 1px solid var(--line-strong, #34476d); border-radius: 4px; cursor: default; touch-action: auto; }
+.em-side { min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+.em-head { font-size: 13px; font-weight: 700; letter-spacing: 0.04em; }
+.em-cap { display: flex; align-items: center; gap: 10px; }
+.em-cap canvas { position: static; inset: auto; display: block; width: 36px; height: 36px; flex: none; cursor: default; touch-action: auto; }
+.em-phase { font-size: 14px; font-weight: 700; }
+.em-age { font-family: var(--font-num); font-size: 12px; color: var(--muted); }
+.em-note { margin: 0; font-size: 11px; color: var(--muted); line-height: 1.5; }
 
 .controls { gap: 8px 10px; }
 .controls .speed { flex: 1 1 200px; min-width: 0; }
@@ -186,15 +159,13 @@ output { font-family: var(--font-num); font-size: 12px; min-width: 8.5em; font-v
   .controls .speed { flex-basis: 150px; }
   .controls .speed label { display: none; }
   .controls output { min-width: 5em; }
-  .em { left: 8px; right: auto; top: auto; bottom: 60px; width: 150px; padding: 6px 8px 8px; }
-  .em-head { margin: -6px -8px 6px; padding: 4px 8px; }
-  .em-note, .em-age { display: none; }
-  .em-cap { margin-top: 4px; gap: 6px; }
+  .em { gap: 10px; padding: 8px; }
+  .em-view, .em canvas#emView { width: 112px; height: 112px; }
+  .em-note { display: none; }
   input[type="range"] { flex: 1; min-width: 100px; }
 }
 </style>
-</head>
-<body>
+
 <div class="app">
   <header class="top">
     <div>
@@ -202,7 +173,7 @@ output { font-family: var(--font-num); font-size: 12px; min-width: 8.5em; font-v
       <p class="sub">八つの惑星と七つの彗星を、太陽の北側から見た軌道で動かします。ドラッグで移動、ホイールかピンチで拡大。</p>
     </div>
     <div class="clock">
-      <div id="date" class="date">----年--月--日</div>
+      <button id="date" class="date" type="button" aria-haspopup="dialog" aria-expanded="false" title="押すと日付を指定できます">----年--月--日</button>
       <div id="rel" class="rel">今日</div>
     </div>
   </header>
@@ -220,24 +191,26 @@ output { font-family: var(--font-num); font-size: 12px; min-width: 8.5em; font-v
       <button id="followBtn" class="btn" type="button" hidden>この天体を追う</button>
       </div>
     </aside>
-    <section id="em" class="em" hidden aria-label="太陽・地球・月の拡大図">
-      <div class="em-head">拡大図</div>
-      <canvas id="emView" width="216" height="216"></canvas>
-      <div class="em-legend"><span><i style="--c:#f5b73f"></i>太陽</span><span><i style="--c:#e8e4d4"></i>月</span><span><i style="--c:#4f9bd9"></i>地球</span></div>
+  </main>
+
+  <section id="em" class="em" hidden aria-label="太陽・地球・月の拡大図">
+    <div class="em-view"><canvas id="emView" width="132" height="132"></canvas></div>
+    <div class="em-side">
+      <div class="em-head">太陽・地球・月(拡大図)</div>
       <div class="em-cap">
         <canvas id="phaseIcon" width="36" height="36"></canvas>
         <div><div id="emPhase" class="em-phase"></div><div id="emAge" class="em-age"></div></div>
       </div>
       <p class="em-note">地球の北側から見た図です。月までの距離は実際の約17分の1に縮め、大きさの比は実際のままです。太陽は実際よりずっと遠くにあります。</p>
-    </section>
-  </main>
+    </div>
+  </section>
 
   <footer class="controls">
     <button id="play" class="btn" type="button"></button>
     <div class="grp speed">
       <label for="speed">速さ</label>
-      <input id="speed" type="range" min="0" max="6" step="1" value="0" aria-label="速さ">
-      <output id="speedOut" for="speed">1日/秒</output>
+      <input id="speed" type="range" min="0" max="6" step="1" value="2" aria-label="速さ">
+      <output id="speedOut" for="speed">1か月/秒</output>
     </div>
     <button id="home" class="btn" type="button" aria-label="全体表示" title="全体表示">全体</button>
     <button id="settingsBtn" class="btn" type="button" aria-expanded="false" aria-controls="settings">設定</button>
@@ -271,11 +244,30 @@ output { font-family: var(--font-num); font-size: 12px; min-width: 8.5em; font-v
       </div>
     </section>
     <section id="wpSec" class="set-sec" hidden>
-      <h3>壁紙</h3>
-      <div class="set-row"><button id="wpSave" class="btn" type="button">今日の壁紙を保存</button></div>
-      <p id="wpHint" class="hint">スマホ縦向き(1080×2400)のPNGを保存します。今日の惑星の位置と日付、月の形が入ります。</p>
+      <h3>今日の壁紙を保存</h3>
+      <div class="set-row">
+        <button id="wpPhone" class="btn" type="button">スマホ用(縦)</button>
+        <button id="wpPc" class="btn" type="button">PC用(横)</button>
+      </div>
+      <p id="wpHint" class="hint">スマホ用は1080×2400、PC用は2560×1440のPNGです。今日の惑星の位置と日付、月の形が入ります。</p>
     </section>
     <p class="note">惑星の軌道は2000年1月1日正午を基準にした平均軌道要素による近似で、軌道傾斜と惑星どうしの引力は含みません。彗星は軌道傾斜を含め、近日点を通る日をもとに計算して真上から見た位置に投影した近似です。月も簡易計算です。天体の大きさは実寸ではありません。</p>
+  </div>
+</div>
+
+<div id="dateSheet" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="dateTitle">
+  <div class="sheet-panel">
+    <div class="sheet-head"><h2 id="dateTitle">日付を指定</h2><button id="dateClose" class="btn" type="button">閉じる</button></div>
+    <div class="date-field">
+      <label for="dateInput" class="hint" style="margin:0">表示する日付</label>
+      <input id="dateInput" type="date" min="1000-01-01" max="3000-12-31">
+      <p id="dateMsg" class="date-msg" role="alert"></p>
+    </div>
+    <div class="set-row">
+      <button id="dateApply" class="btn" type="button" style="border-color:var(--sun);color:var(--sun)">この日付にする</button>
+      <button id="dateToday" class="btn" type="button" style="min-height:50px;font-size:17px;padding:10px 26px">本日にする</button>
+    </div>
+    <p class="hint" style="margin:0">1000年〜3000年を指定できます。年代が離れるほど、実際の位置とはずれていきます。</p>
   </div>
 </div>
 
@@ -387,7 +379,7 @@ const SPEEDS = [
   { d: 365.25, t: '1年/秒' }, { d: 1826, t: '5年/秒' }, { d: 3652.5, t: '10年/秒' }
 ];
 const S = {
-  days: (Date.now() - J2000) / DAY, nowDays: 0, dir: 1, speedIdx: 0,
+  days: (Date.now() - J2000) / DAY, nowDays: 0, dir: 1, speedIdx: 2,
   playing: !matchMedia('(prefers-reduced-motion: reduce)').matches,
   sel: byId('earth'), follow: false, zoom: 1, zoomGoal: 1, cam: { x: 0, y: 0 }, camGoal: { x: 0, y: 0 },
   blend: 0, showAst: true, showLabels: true, showComets: true, inited: false, fitPrev: 0
@@ -510,6 +502,7 @@ function syncUI() {
   for (const c of chipsEl.children) if (c.dataset.id) c.setAttribute('aria-pressed', String(c.dataset.id === S.sel.id));
   $('followBtn').hidden = S.follow;
   $('em').hidden = S.sel.id !== 'earth';
+  document.querySelector('.app').classList.toggle('has-em', !$('em').hidden);
   $('infoNote').textContent = S.sel.note || '';
 }
 function selectBody(b, follow) {
@@ -816,7 +809,7 @@ function drawPhase(c, x, y, R, el) {
 function drawEM() {
   if (emBox.hidden || !EW) return;
   const c = emCtx, s = EW, cx = s / 2, cy = s / 2, st = moonState();
-  const er = s * 0.085, mr = er * 0.2725, mo = s * 0.30, sd = s * 0.40, sr = s * 0.05;
+  const er = s * 0.085, mr = er * 0.2725, mo = s * 0.30, sd = s * 0.43, sr = s * 0.05;
   c.fillStyle = '#050912'; c.fillRect(0, 0, s, s);
   const sx = cx + sd * Math.cos(st.sunAng), sy = cy - sd * Math.sin(st.sunAng);
   const g = c.createRadialGradient(sx, sy, 0, sx, sy, sr * 3);
@@ -831,12 +824,16 @@ function drawEM() {
   const ar = s * 0.17;
   c.strokeStyle = 'rgba(245,183,63,0.75)'; c.beginPath(); c.arc(cx, cy, ar, -st.sunAng, -st.mAng, st.d > 0); c.stroke();
   const mid = st.sunAng + st.d / 2;
-  c.font = '500 ' + Math.round(s * 0.05) + 'px ' + FONT; c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.font = '500 ' + Math.max(10, Math.round(s * 0.05)) + 'px ' + FONT; c.textAlign = 'center'; c.textBaseline = 'middle';
   c.fillStyle = 'rgba(245,183,63,0.95)';
   c.fillText(Math.round(Math.abs(st.d) / RAD) + '°', cx + (ar + s * 0.055) * Math.cos(mid), cy - (ar + s * 0.055) * Math.sin(mid));
   litDisc(c, cx, cy, er, st.sunAng, '#14283f', '#4f9bd9');
   const mx = cx + mo * Math.cos(st.mAng), my = cy - mo * Math.sin(st.mAng);
   litDisc(c, mx, my, mr, st.sunAng, '#2b303b', '#e8e4d4');
+  c.font = '400 ' + Math.max(10, Math.round(s * 0.052)) + 'px ' + FONT; c.fillStyle = 'rgba(226,233,246,0.9)';
+  c.fillText('太陽', sx - (sr + s * 0.045) * Math.cos(st.sunAng), sy + (sr + s * 0.045) * Math.sin(st.sunAng));
+  c.fillText('月', mx + (mr + s * 0.04) * Math.cos(st.mAng), my - (mr + s * 0.04) * Math.sin(st.mAng));
+  c.fillText('地球', cx, cy + er + s * 0.045);
 }
 function refreshEM() {
   if (emBox.hidden) return;
@@ -864,33 +861,32 @@ function setInfoOpen(o) {
 infoBtn.addEventListener('click', () => setInfoOpen(infoEl.classList.contains('collapsed')));
 setInfoOpen(!matchMedia('(max-width: 720px)').matches);
 
-/* ---- 今日の壁紙(1080x2400)を書き出して保存 ---- */
+/* ---- 今日の壁紙を書き出して保存(スマホ縦・PC横) ---- */
 let wpDl = null;
-/* 移行対応: Claude専用の downloads API を、通常ブラウザのダウンロードに置き換え */
-wpDl = { save: async ({ filename, data }) => {
-  const url = URL.createObjectURL(data);
-  const a = document.createElement('a');
-  a.href = url; a.download = filename;
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 4000);
-} };
-$('wpSec').hidden = false;
-async function makeWallpaper() {
+(async () => {
+  try { const d = await (window.claude && window.claude.use ? window.claude.use('downloads') : null); if (d) { wpDl = d; $('wpSec').hidden = false; } } catch (e) {}
+})();
+const WP = {
+  phone: { w: 1080, h: 2400, dx: 0, ls: 2, ps: 1.6, x: 540, y1: 1960, y2: 2030, align: 'center', f1: 64, f2: 34 },
+  pc: { w: 2560, h: 1440, dx: 260, ls: 2.3, ps: 2, x: 128, y1: 1227, y2: 1296, align: 'left', f1: 76, f2: 40 }
+};
+async function makeWallpaper(kind) {
+  const k = WP[kind];
   try { await document.fonts.load('500 64px ' + FONT); await document.fonts.load('400 24px ' + FONT); } catch (e) {}
-  const off = document.createElement('canvas'); off.width = 1080; off.height = 2400;
+  const off = document.createElement('canvas'); off.width = k.w; off.height = k.h;
   const keep = { W, H, DPR, ctx, mode, LS, PS, days: S.days, zoom: S.zoom, sel: S.sel, cx: S.cam.x, cy: S.cam.y, ast: S.showAst, lbl: S.showLabels, com: S.showComets };
   const today = (Date.now() - J2000) / DAY;
   try {
-    W = 1080; H = 2400; DPR = 1; ctx = off.getContext('2d'); mode = 'sqrt'; LS = 2; PS = 1.6;
+    W = k.w; H = k.h; DPR = 1; ctx = off.getContext('2d'); mode = 'sqrt'; LS = k.ls; PS = k.ps;
     S.days = today; S.sel = byId('earth'); S.cam.x = S.cam.y = 0; S.showAst = S.showLabels = S.showComets = true;
-    placeBodies(); S.zoom = fit(); draw();
+    placeBodies(); S.zoom = fit() * 0.88; S.cam.x = -k.dx / S.zoom; draw();
     const st = moonState(), age = st.el / TAU * 29.530589, lit = (1 - Math.cos(st.el)) / 2;
     const wd = new Date(J2000 + today * DAY).toLocaleDateString('ja-JP', { weekday: 'short' });
     const c = off.getContext('2d');
-    c.textAlign = 'center'; c.textBaseline = 'alphabetic';
-    c.fillStyle = '#f5b73f'; c.font = '500 64px ' + FONT; c.fillText(fmtDate(today) + '(' + wd + ')', 540, 1960);
-    c.fillStyle = '#8392af'; c.font = '400 34px ' + FONT;
-    c.fillText(phaseName(st.el / RAD) + ' ・ 月齢 ' + fmtNum(age, 1) + ' 日 ・ 明るい部分 ' + Math.round(lit * 100) + '%', 540, 2030);
+    c.textAlign = k.align; c.textBaseline = 'alphabetic';
+    c.fillStyle = '#f5b73f'; c.font = '500 ' + k.f1 + 'px ' + FONT; c.fillText(fmtDate(today) + '(' + wd + ')', k.x, k.y1);
+    c.fillStyle = '#8392af'; c.font = '400 ' + k.f2 + 'px ' + FONT;
+    c.fillText(phaseName(st.el / RAD) + ' ・ 月齢 ' + fmtNum(age, 1) + ' 日 ・ 明るい部分 ' + Math.round(lit * 100) + '%', k.x, k.y2);
   } finally {
     W = keep.W; H = keep.H; DPR = keep.DPR; ctx = keep.ctx; mode = keep.mode; LS = keep.LS; PS = keep.PS;
     S.days = keep.days; S.zoom = keep.zoom; S.sel = keep.sel; S.cam.x = keep.cx; S.cam.y = keep.cy;
@@ -899,19 +895,44 @@ async function makeWallpaper() {
   }
   return new Promise((res, rej) => off.toBlob(b => b ? res(b) : rej(new Error('toBlob')), 'image/png'));
 }
-$('wpSave').addEventListener('click', async () => {
-  const btn = $('wpSave'), hint = $('wpHint'), keepText = hint.textContent;
+async function saveWallpaper(kind) {
+  const btns = [$('wpPhone'), $('wpPc')], hint = $('wpHint'), keepText = hint.textContent;
   if (!wpDl) return;
-  btn.disabled = true; hint.textContent = '作っています…';
+  btns.forEach(x => { x.disabled = true; }); hint.textContent = '作っています…';
   try {
-    const blob = await makeWallpaper(), d = new Date();
+    const blob = await makeWallpaper(kind), d = new Date();
     const stamp = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-    await wpDl.save({ filename: 'solar-system-' + stamp + '.png', data: blob });
+    await wpDl.save({ filename: 'solar-system-' + kind + '-' + stamp + '.png', data: blob });
     hint.textContent = '保存しました。';
   } catch (e) {
     hint.textContent = e && e.code === 'declined' ? '保存をやめました。' : '保存できませんでした。もう一度お試しください。';
-  } finally { btn.disabled = false; setTimeout(() => { hint.textContent = keepText; }, 4000); }
-});
+  } finally { btns.forEach(x => { x.disabled = false; }); setTimeout(() => { hint.textContent = keepText; }, 4000); }
+}
+$('wpPhone').addEventListener('click', () => saveWallpaper('phone'));
+$('wpPc').addEventListener('click', () => saveWallpaper('pc'));
+
+/* ---- 日付をタップして指定 ---- */
+const dSheet = $('dateSheet'), dBtn = $('date'), dIn = $('dateInput'), dMsg = $('dateMsg');
+const pad = (n, w) => String(n).padStart(w, '0');
+function toInputValue(days) {
+  const t = new Date(J2000 + days * DAY), y = t.getFullYear();
+  return y < 1000 || y > 3000 ? '' : pad(y, 4) + '-' + pad(t.getMonth() + 1, 2) + '-' + pad(t.getDate(), 2);
+}
+function openDate() { dIn.value = toInputValue(S.days); dMsg.textContent = ''; dSheet.hidden = false; dBtn.setAttribute('aria-expanded', 'true'); dIn.focus(); }
+function closeDate() { dSheet.hidden = true; dBtn.setAttribute('aria-expanded', 'false'); dBtn.focus(); }
+function applyDate() {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dIn.value);
+  if (!m || +m[1] < 1000 || +m[1] > 3000) { dMsg.textContent = '1000年〜3000年の日付を入力してください。'; return; }
+  const d = new Date(2000, 0, 1, 12, 0, 0); d.setFullYear(+m[1], +m[2] - 1, +m[3]); d.setHours(12, 0, 0, 0);
+  S.days = (d.getTime() - J2000) / DAY; closeDate();
+}
+dBtn.addEventListener('click', openDate);
+$('dateClose').addEventListener('click', closeDate);
+$('dateApply').addEventListener('click', applyDate);
+$('dateToday').addEventListener('click', () => { S.days = (Date.now() - J2000) / DAY; S.nowDays = S.days; closeDate(); });
+dIn.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); applyDate(); } });
+dSheet.addEventListener('click', e => { if (e.target === dSheet) closeDate(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !dSheet.hidden) closeDate(); });
 
 /* ---- 起動 ---- */
 new ResizeObserver(resize).observe(stage);
@@ -928,5 +949,5 @@ function frame(now) {
 requestAnimationFrame(frame);
 })();
 </script>
-</body>
-</html>
+
+</body></html>
